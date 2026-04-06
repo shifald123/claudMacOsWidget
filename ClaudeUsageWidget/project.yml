@@ -3,7 +3,6 @@ options:
   bundleIdPrefix: com.claudeusage
   deploymentTarget:
     macOS: "14.0"
-  xcodeVersion: "16.0"
   createIntermediateGroups: true
 
 settings:
@@ -17,13 +16,16 @@ targets:
     platform: macOS
     sources:
       - path: App
+        type: group
       - path: Shared
+        type: group
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.claudeusage.app
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/ClaudeUsage.entitlements
         PRODUCT_NAME: Claude Usage
+        GENERATE_INFOPLIST_FILE: false
     dependencies:
       - target: ClaudeUsageWidgetExtension
         embed: true
@@ -33,18 +35,17 @@ targets:
     platform: macOS
     sources:
       - path: Widget
+        type: group
       - path: Shared
+        type: group
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.claudeusage.app.widget
         INFOPLIST_FILE: Widget/Info.plist
         CODE_SIGN_ENTITLEMENTS: Widget/ClaudeUsageWidget.entitlements
         PRODUCT_NAME: ClaudeUsageWidgetExtension
+        GENERATE_INFOPLIST_FILE: false
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
     dependencies:
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework
-    info:
-      properties:
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.widgetkit-extension
